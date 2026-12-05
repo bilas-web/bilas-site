@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>استوديو عبدو | معرض المواقع الجاهزة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --nav: rgba(15, 21, 34, .92);
+      --card: #141c2b;
+      --card-2: #1c273b;
+      --text: #f3f6fb;
+      --muted: #98a6be;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --usd: #fbbf24;
+      --danger: #ef4444;
+      --border: rgba(255,255,255,.11);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Tajawal', Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* الشريط العلوي */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      background: var(--nav);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1140px;
+      margin: auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .nav-left, .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .nav-link {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .95rem;
+      opacity: .88;
+    }
+    .nav-link:hover { opacity: 1; color: var(--accent); }
+
+    .user-badge {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: .88rem;
+      font-weight: 700;
+    }
+    .lang-select {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font: inherit;
+      font-size: .88rem;
+      cursor: pointer;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font: inherit;
+      font-weight: 700;
+      font-size: .9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity .15s ease, transform .15s ease;
+    }
+    .btn:hover { opacity: .92; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #07121b; margin-top: auto; }
+    .btn-green { background: var(--green); color: #06150b; }
+    .btn-danger { background: rgba(239,68,68,.16); color: #fca5a5; border: 1px solid rgba(239,68,68,.35); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+    /* الهيدر */
+    .hero {
+      text-align: center;
+      padding: 64px 20px 46px;
+      background:
+        radial-gradient(circle at top, rgba(56,189,248,.16), transparent 55%),
+        linear-gradient(180deg, #111827, var(--bg));
+      border-bottom: 1px solid var(--border);
+    }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; }
+    .hero p { max-width: 640px; margin: 12px auto 0; color: var(--muted); }
+
+    .container { max-width: 1140px; margin: auto; padding: 36px 20px 75px; }
+
+    /* بطاقات الأقسام */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .cat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .cat-card:hover { transform: translateY(-3px); border-color: rgba(56,189,248,.45); }
+    .cat-card.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+
+    .icon-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 15px;
+      background: var(--card-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+    }
+    .badge-count {
+      font-size: .82rem;
+      color: var(--accent);
+      background: rgba(56,189,248,.12);
+      padding: 3px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .cat-card p { color: var(--muted); font-size: .93rem; }
+
+    /* لوحة المواقع الثلاثة داخل القسم المفتوح */
+    .showcase-panel {
+      margin-top: 32px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: none;
+    }
+    .showcase-panel.open { display: block; }
+    .panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sites-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 18px;
+    }
+    .site-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .site-card p { color: var(--muted); font-size: .9rem; }
+
+    /* السعر بالدينار الجزائري وتحته بالدولار */
+    .price-box {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .price-dzd {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--green);
+      line-height: 1.3;
+    }
+    .price-usd {
+      font-size: .98rem;
+      font-weight: 700;
+      color: var(--usd);
+      line-height: 1.3;
+    }
+
+    .site-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .site-actions .btn { flex: 1; }
+
+    /* النوافذ المنبثقة */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.74);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 445px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .close-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+    .pay-box {
+      background: var(--card-2);
+      border: 1px dashed rgba(255,255,255,.22);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 12px 0;
+      font-size: .9rem;
+      color: var(--muted);
+    }
+    label { display: block; margin: 10px 0 4px; font-weight: 700; font-size: .9rem; }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0d131f;
+      color: var(--text);
+      font: inherit;
+    }
+    .err { color: #f87171; font-size: .88rem; font-weight: 700; margin-top: 8px; min-height: 1.3em; }
+    .ok { color: #4ade80; font-size: .9rem; font-weight: 700; margin-top: 8px; }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <a href="#top" class="brand" id="brandName">استوديو عبدو</a>
+        <a href="#top" class="nav-link" id="homeLink">الصفحة الرئيسية</a>
+        <a href="#templates" class="nav-link" id="templatesLink">المواقع</a>
+      </div>
+
+      <div class="nav-right">
+        <span class="user-badge" id="userDisplay">زائر</span>
+
+        <select class="lang-select" id="langSelect" aria-label="اختر اللغة">
+          <option value="ar">العربية</option>
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+          <option value="es">Español</option>
+        </select>
+
+        <button type="button" class="btn btn-primary" style="margin-top:0;" id="loginBtn">تسجيل الدخول</button>
+        <button type="button" class="btn btn-danger" id="logoutBtn" style="display:none;">تسجيل الخروج</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- الهيدر -->
+  <header class="hero" id="top">
+    <h1 id="heroTitle">معرض تصاميم المواقع الجاهزة</h1>
+    <p id="heroSub">افتح أي أيقونة لتشاهد 3 مواقع، عاين الموقع الذي يعجبك، ثم اطلب ملف index.html وأرسل الطلب على واتساب.</p>
+  </header>
+
+  <!-- المحتوى -->
+  <main class="container" id="templates">
+    <div class="categories-grid" id="categoriesGrid"></div>
+
+    <!-- المواقع الثلاثة داخل القسم المختار -->
+    <section class="showcase-panel" id="showcasePanel" aria-live="polite">
+      <div class="panel-top">
+        <div>
+          <h2 id="panelTitle">النماذج المتاحة</h2>
+          <p id="panelSub" style="color:var(--muted); font-size:.92rem;"></p>
+        </div>
+        <button type="button" class="btn btn-outline" id="closePanelBtn">إغلاق</button>
+      </div>
+      <div class="sites-grid" id="sitesGrid"></div>
+    </section>
+  </main>
+
+  <!-- نافذة تسجيل الدخول -->
+  <div class="modal-bg" id="loginModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-top">
+        <h3 id="modalTitle">تسجيل الدخول</h3>
+        <button type="button" class="close-btn" id="closeLogin">✕</button>
+      </div>
+      <label for="inputName" id="nameLabel">الاسم</label>
+      <input type="text" id="inputName" placeholder="...">
+      <div class="err" id="loginErr"></div>
+      <div style="display:flex; gap:10px; margin-top:14px;">
+        <button type="button" class="btn btn-green" style="flex:1;" id="submitLogin">دخول</button>
+        <button type="button" class="btn btn-outline" id="cancelLogin">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة الطلب والدفع -->
+  <div class="modal-bg" id="orderModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-top">
+        <h3 id="orderTitle">طلب ملف index.html</h3>
+        <button type="button" class="close-btn" id="closeOrder">✕</button>
+      </div>
+
+      <div class="price-box" style="padding-top:0; margin-bottom:10px;">
+        <div class="price-dzd" id="orderPriceDzd"></div>
+        <div class="price-usd" id="orderPriceUsd"></div>
+      </div>
+
+      <div class="pay-box">
+        <strong style="color:var(--text);" id="payHeading">طريقة الدفع:</strong>
+        <div id="payDetails" style="margin-top:4px;"></div>
+      </div>
+
+      <label for="buyerName" id="buyerNameLabel">اسمك</label>
+      <input type="text" id="buyerName" placeholder="...">
+
+      <label for="buyerPhone" id="buyerPhoneLabel">رقم الهاتف / واتساب</label>
+      <input type="text" id="buyerPhone" placeholder="05 / 06 / 07 ...">
+
+      <label for="payMethod" id="payMethodLabel">طريقة الدفع</label>
+      <select id="payMethod">
+        <option value="BaridiMob / RIP">بريدي موب (BaridiMob / RIP)</option>
+        <option value="CCP">حساب بريدي جاري (CCP)</option>
+        <option value="RedotPay / USD">RedotPay / الدولار</option>
+      </select>
+
+      <div class="err" id="orderErr"></div>
+      <div class="ok" id="orderOk"></div>
+
+      <div style="display:flex; gap:10px; margin-top:14px;">
+        <button type="button" class="btn btn-green" style="flex:1;" id="sendOrderBtn">إرسال الطلب</button>
+        <button type="button" class="btn btn-outline" id="cancelOrder">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ========= الإعدادات: عدّل هنا فقط =========
+    const WHATSAPP_NUMBER = "213557229201"; // رقمك على واتساب: 213 متبوعة بالرقم بدون صفر
+    const DZD_PER_USD = 250; // قيمة 1 دولار بالدينار الجزائري (عدّلها حسب السعر اللي تخدم بيه)
+
+    const PAYMENT_TEXT =
+      "BaridiMob / RIP: 00799999000000000000\n" +
+      "CCP: 0000000 Clé 00 • RedotPay ID: 1999949268\n" +
+      "بعد إرسال الطلب والدفع، أرسل وصل التحويل في واتساب ليصلك ملف index.html.";
+
+    // كل أيقونة (قسم) تحتوي على 3 مواقع (sites)
+    const CATEGORIES = [
+      {
+        icon: "🍽️",
+        title: {
+          ar: "مواقع المطاعم",
+          fr: "Sites Restaurants",
+          en: "Restaurant Sites",
+          es: "Sitios de Restaurantes"
+        },
+        desc: {
+          ar: "3 نماذج جاهزة للمطاعم والمأكولات مع معاينة مباشرة.",
+          fr: "3 modèles prêts pour restaurants avec aperçu direct.",
+          en: "3 ready restaurant layouts with live preview.",
+          es: "3 diseños listos para restaurantes con vista previa."
+        },
+        sites: [
+          {
+            name: { ar: "مطعم كلاسيكي راقٍ", fr: "Restaurant Classique", en: "Classic Restaurant", es: "Restaurante Clásico" },
+            desc: { ar: "قائمة أطباق، أسعار، ومعلومات الحجز والموقع.", fr: "Menu, tarifs, réservation et localisation.", en: "Menu layout, pricing, booking info, and location.", es: "Menú, precios, reservas y ubicación." },
+            priceDzd: 8000,
+            demoUrl: "https://bilas-web.github.io/restaurant-demo/"
+          },
+          {
+            name: { ar: "سناك وبرغر سريع", fr: "Snack & Burger", en: "Fast Food & Burger", es: "Snack y Hamburguesas" },
+            desc: { ar: "تصميم عصري للوجبات السريعة وطلب مباشر.", fr: "Design moderne pour fast-food et commande.", en: "Modern fast-food layout with quick order flow.", es: "Diseño moderno de comida rápida y pedido." },
+            priceDzd: 20000,
+            demoUrl: "https://bilas-web.github.io/bilas-web-Table-D-or/"
+          },
+          {
+            name: { ar: "مقهى وحلويات", fr: "Café & Pâtisserie", en: "Café & Pastry", es: "Café y Repostería" },
+            desc: { ar: "واجهة هادئة للمقاهي والحلويات والعروض اليومية.", fr: "Interface chaleureuse pour café et pâtisserie.", en: "Warm layout for cafés, pastries, and daily specials.", es: "Diseño cálido para cafeterías y postres." },
+            priceDzd: 15000,
+            demoUrl: "https://example.com/restaurant-3"
+          }
+        ]
+      },
+      {
+        icon: "👗",
+        title: {
+          ar: "مواقع الملابس",
+          fr: "Sites Vêtements",
+          en: "Clothing Sites",
+          es: "Sitios de Ropa"
+        },
+        desc: {
+          ar: "3 نماذج لمتاجر الأزياء والملابس مع عرض الموديلات.",
+          fr: "3 modèles de boutiques mode avec présentation.",
+          en: "3 fashion store templates with clean showcase.",
+          es: "3 plantillas de tiendas de ropa con vista previa."
+        },
+        sites: [
+          {
+            name: { ar: "متجر أزياء عصرية", fr: "Boutique Moderne", en: "Modern Fashion Store", es: "Tienda de Moda Moderna" },
+            desc: { ar: "عرض الموديلات والمقاسات والأسعار بوضوح.", fr: "Modèles, tailles et prix affichés clairement.", en: "Clear display of outfits, sizes, and pricing.", es: "Muestra de prendas, tallas y precios claros." },
+            priceDzd: 11000,
+            demoUrl: "https://bilas-web.github.io/bilas-web.github.io-clouths/"
+          },
+          {
+            name: { ar: "بوتيك كلاسيكي أنيق", fr: "Boutique Classique", en: "Classic Boutique", es: "Boutique Clásica" },
+            desc: { ar: "طابع راقٍ للبدلات، القمصان، والملابس الرسمية.", fr: "Style élégant pour costumes, chemises et tenues.", en: "Refined style for shirts, coats, and classic wear.", es: "Estilo elegante para camisas y prendas clásicas." },
+            priceDzd: 12000,
+            demoUrl: "https://example.com/clothes-2"
+          },
+          {
+            name: { ar: "متجر ملابس شبابية", fr: "Mode Urbaine", en: "Streetwear Shop", es: "Tienda Urbana" },
+            desc: { ar: "تصميم حيوي للتيشيرتات والأحذية والإكسسوارات.", fr: "Design dynamique pour t-shirts, chaussures et accessoires.", en: "Bold layout for tees, sneakers, and accessories.", es: "Diseño dinámico para camisetas, calzado y más." },
+            priceDzd: 15000,
+            demoUrl: "https://example.com/clothes-3"
+          }
+        ]
+      },
+      {
+        icon: "🌹",
+        title: {
+          ar: "مواقع الورود",
+          fr: "Sites Fleurs",
+          en: "Flower Sites",
+          es: "Sitios de Flores"
+        },
+        desc: {
+          ar: "3 نماذج لمحلات الورود والهدايا مع حساب التوصيل.",
+          fr: "3 modèles pour boutiques fleurs et cadeaux.",
+          en: "3 flower and gift shop layouts with order flow.",
+          es: "3 plantillas para florerías y regalos."
+        },
+        sites: [
+          {
+            name: { ar: "ورود وهدايا مع توصيل", fr: "Fleurs & Livraison", en: "Flowers & Delivery", es: "Flores y Entrega" },
+            desc: { ar: "اختيار الباقة والكمية والولاية وحساب السعر.", fr: "Choix du bouquet, quantité et calcul de livraison.", en: "Select bouquet, quantity, and delivery total.", es: "Elige ramo, cantidad y calcula el envío." },
+            priceDzd: 8000,
+            demoUrl: "https://bilas-web.github.io/bilas-web.github.io-flours/"
+          },
+          {
+            name: { ar: "تنسيق باقات ومناسبات", fr: "Événements & Bouquets", en: "Events & Bouquets", es: "Eventos y Ramos" },
+            desc: { ar: "مناسب للأعراس، التخرج، وتنسيقات الهدايا.", fr: "Idéal pour mariages, cérémonies et coffrets.", en: "Great for weddings, graduations, and gift boxes.", es: "Ideal para bodas, graduaciones y regalos." },
+            priceDzd: 4000,
+            demoUrl: "https://example.com/flowers-2"
+          },
+          {
+            name: { ar: "متجر ورد صناعي فاخر", fr: "Fleurs Artificielles", en: "Artificial Blooms", es: "Flores Artificiales" },
+            desc: { ar: "عرض الباقات الدائمة والمزهريات بألوان جذابة.", fr: "Présentation de bouquets durables et vases.", en: "Showcase lasting arrangements and table vases.", es: "Muestra arreglos duraderos y floreros." },
+            priceDzd: 10000,
+            demoUrl: "https://example.com/flowers-3"
+          }
+        ]
+      },
+      {
+        icon: "🚀",
+        title: {
+          ar: "صفحات هبوط وخدمات",
+          fr: "Landing Pages",
+          en: "Landing Pages",
+          es: "Páginas de Aterrizaje"
+        },
+        desc: {
+          ar: "3 نماذج متنوعة للخدمات، المنتجات، والأعمال.",
+          fr: "3 modèles variés pour services et projets.",
+          en: "3 versatile templates for services and offers.",
+          es: "3 plantillas versátiles para servicios y ofertas."
+        },
+        sites: [
+          {
+            name: { ar: "صفحة عرض خدمة أو منتج", fr: "Page Offre / Service", en: "Service Offer Page", es: "Página de Servicio" },
+            desc: { ar: "تركيز واضح على المزايا والأسعار وزر الطلب.", fr: "Focus sur avantages, tarifs et appel à l'action.", en: "Clear focus on features, pricing, and action.", es: "Enfoque claro en ventajas, precios y contacto." },
+            priceDzd: 2500,
+            demoUrl: "https://example.com/landing-1"
+          },
+          {
+            name: { ar: "معرض أعمال مستقل", fr: "Portfolio Freelance", en: "Freelancer Portfolio", es: "Portafolio Freelance" },
+            desc: { ar: "عرض المشاريع والمهارات وطلب عرض سعر.", fr: "Présentation des projets et demande de devis.", en: "Showcase work samples and request a quote.", es: "Muestra proyectos y solicita cotización." },
+            priceDzd: 2800,
+            demoUrl: "https://example.com/landing-2"
+          },
+          {
+            name: { ar: "صفحة إطلاق مشروع أو دورة", fr: "Lancement Projet", en: "Launch Page", es: "Página de Lanzamiento" },
+            desc: { ar: "تصميم مباشر للتعريف بمشروع جديد وجمع الطلبات.", fr: "Présentation directe d'un nouveau projet.", en: "Direct presentation for a new launch or offer.", es: "Presentación directa para un nuevo proyecto." },
+            priceDzd: 2600,
+            demoUrl: "https://example.com/landing-3"
+          }
+        ]
+      }
+    ];
+    // ===========================================
+
+    const TEXTS = {
+      ar: {
+        dir: "rtl",
+        lang: "ar",
+        brand: "استوديو عبدو",
+        home: "الصفحة الرئيسية",
+        templates: "المواقع",
+        guest: "زائر",
+        hello: "مرحباً، ",
+        login: "تسجيل الدخول",
+        logout: "تسجيل الخروج",
+        heroTitle: "معرض تصاميم المواقع الجاهزة",
+        heroSub: "افتح أي أيقونة لتشاهد 3 مواقع، عاين الموقع الذي يعجبك، ثم اطلب ملف index.html وأرسل الطلب على واتساب.",
+        openCat: "فتح الأيقونة (3 مواقع)",
+        panelSub: "اختر واحداً من المواقع الثلاثة: اضغط «معاينة الموقع» لرؤيته أو «اطلب index.html» للشراء.",
+        close: "إغلاق",
+        preview: "معاينة الموقع",
+        order: "اطلب index.html",
+        dzd: "دج",
+        modalTitle: "تسجيل الدخول",
+        nameLabel: "الاسم",
+        submitLogin: "دخول",
+        cancel: "إلغاء",
+        payHeading: "طريقة الدفع:",
+        buyerNameLabel: "اسمك",
+        buyerPhoneLabel: "رقم الهاتف / واتساب",
+        payMethodLabel: "طريقة الدفع",
+        sendOrder: "إرسال الطلب عبر واتساب",
+        fillFields: "يرجى إدخال الاسم ورقم الهاتف.",
+        emptyName: "اكتب اسمك أولاً.",
+        waLinkText: "افتح واتساب لإرسال الطلب"
+      },
+      fr: {
+        dir: "ltr",
+        lang: "fr",
+        brand: "Abdou Studio",
+        home: "Accueil",
+        templates: "Sites",
+        guest: "Invité",
+        hello: "Bonjour, ",
+        login: "Connexion",
+        logout: "Déconnexion",
+        heroTitle: "Vitrine de Sites Web Prêts",
+        heroSub: "Ouvrez une icône pour voir 3 sites, prévisualisez celui qui vous plaît et commandez index.html sur WhatsApp.",
+        openCat: "Ouvrir l'icône (3 sites)",
+        panelSub: "Choisissez l'un des 3 sites : « Aperçu du site » pour voir ou « Commander index.html ».",
+        close: "Fermer",
+        preview: "Aperçu du site",
+        order: "Commander index.html",
+        dzd: "DA",
+        modalTitle: "Connexion",
+        nameLabel: "Nom",
+        submitLogin: "Entrer",
+        cancel: "Annuler",
+        payHeading: "Mode de paiement :",
+        buyerNameLabel: "Votre nom",
+        buyerPhoneLabel: "Téléphone / WhatsApp",
+        payMethodLabel: "Méthode de paiement",
+        sendOrder: "Envoyer sur WhatsApp",
+        fillFields: "Veuillez saisir votre nom et téléphone.",
+        emptyName: "Entrez votre nom d'abord.",
+        waLinkText: "Ouvrir WhatsApp pour envoyer"
+      },
+      en: {
+        dir: "ltr",
+        lang: "en",
+        brand: "Abdou Studio",
+        home: "Home",
+        templates: "Sites",
+        guest: "Guest",
+        hello: "Hello, ",
+        login: "Log in",
+        logout: "Log out",
+        heroTitle: "Ready-Made Website Showcase",
+        heroSub: "Open any icon to view 3 sites, preview the one you like, and order index.html via WhatsApp.",
+        openCat: "Open Icon (3 sites)",
+        panelSub: "Pick one of the 3 sites: click « Preview Site » to view it or « Order index.html » to buy.",
+        close: "Close",
+        preview: "Preview Site",
+        order: "Order index.html",
+        dzd: "DZD",
+        modalTitle: "Log in",
+        nameLabel: "Name",
+        submitLogin: "Enter",
+        cancel: "Cancel",
+        payHeading: "Payment method:",
+        buyerNameLabel: "Your name",
+        buyerPhoneLabel: "Phone / WhatsApp",
+        payMethodLabel: "Payment method",
+        sendOrder: "Send on WhatsApp",
+        fillFields: "Please enter your name and phone number.",
+        emptyName: "Please enter your name first.",
+        waLinkText: "Open WhatsApp to send"
+      },
+      es: {
+        dir: "ltr",
+        lang: "es",
+        brand: "Abdou Studio",
+        home: "Inicio",
+        templates: "Sitios",
+        guest: "Invitado",
+        hello: "Hola, ",
+        login: "Iniciar sesión",
+        logout: "Cerrar sesión",
+        heroTitle: "Vitrina de Sitios Web Listos",
+        heroSub: "Abre cualquier icono para ver 3 sitios, mira la vista previa y pide index.html por WhatsApp.",
+        openCat: "Abrir icono (3 sitios)",
+        panelSub: "Elige uno de los 3 sitios: pulsa « Vista previa » para verlo o « Pedir index.html ».",
+        close: "Cerrar",
+        preview: "Vista previa",
+        order: "Pedir index.html",
+        dzd: "DZD",
+        modalTitle: "Iniciar sesión",
+        nameLabel: "Nombre",
+        submitLogin: "Entrar",
+        cancel: "Cancelar",
+        payHeading: "Método de pago:",
+        buyerNameLabel: "Tu nombre",
+        buyerPhoneLabel: "Teléfono / WhatsApp",
+        payMethodLabel: "Método de pago",
+        sendOrder: "Enviar por WhatsApp",
+        fillFields: "Por favor ingresa tu nombre y teléfono.",
+        emptyName: "Escribe tu nombre primero.",
+        waLinkText: "Abrir WhatsApp para enviar"
+      }
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const fmtDzd = (n, unit) => Number(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " " + unit;
+    const toUsd = (dzd) => "$" + (Number(dzd) / DZD_PER_USD).toFixed(2).replace(/\.00$/, "");
+
+    let currentLang = localStorage.getItem("site_lang") || "ar";
+    if (!TEXTS[currentLang]) currentLang = "ar";
+
+    let currentUser = localStorage.getItem("site_user") || "";
+    let activeCatIndex = null;
+    let selectedSiteInfo = null;
+
+    $("payDetails").innerText = PAYMENT_TEXT;
+
+    function renderSitesPanel() {
+      if (activeCatIndex === null || !CATEGORIES[activeCatIndex]) {
+        $("showcasePanel").classList.remove("open");
+        return;
+      }
+
+      const t = TEXTS[currentLang];
+      const cat = CATEGORIES[activeCatIndex];
+      $("panelTitle").textContent = cat.icon + " " + (cat.title[currentLang] || cat.title.ar);
+      $("panelSub").textContent = t.panelSub;
+      $("closePanelBtn").textContent = t.close;
+      $("sitesGrid").innerHTML = "";
+
+      cat.sites.forEach((site) => {
+        const sName = site.name[currentLang] || site.name.ar;
+        const sDesc = site.desc[currentLang] || site.desc.ar;
+
+        const sCard = document.createElement("div");
+        sCard.className = "site-card";
+        sCard.innerHTML =
+          '<h3>' + sName + '</h3>' +
+          '<p>' + sDesc + '</p>' +
+          '<div class="price-box">' +
+            '<div class="price-dzd">' + fmtDzd(site.priceDzd, t.dzd) + '</div>' +
+            '<div class="price-usd">' + toUsd(site.priceDzd) + '</div>' +
+          '</div>' +
+          '<div class="site-actions">' +
+            '<a class="btn btn-outline" href="' + site.demoUrl + '" target="_blank" rel="noopener noreferrer">' + t.preview + '</a>' +
+            '<button type="button" class="btn btn-green order-site-btn">' + t.order + '</button>' +
+          '</div>';
+
+        sCard.querySelector(".order-site-btn").addEventListener("click", () => {
+          openOrderModal(cat.title[currentLang] || cat.title.ar, site);
+        });
+
+        $("sitesGrid").appendChild(sCard);
+      });
+
+      $("showcasePanel").classList.add("open");
+    }
+
+    function openCategory(idx, shouldScroll = true) {
+      activeCatIndex = idx;
+      document.querySelectorAll(".cat-card").forEach((el, i) => {
+        el.classList.toggle("active", i === idx);
+      });
+      renderSitesPanel();
+      if (shouldScroll) {
+        $("showcasePanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function openOrderModal(catTitle, site) {
+      const t = TEXTS[currentLang];
+      const sName = site.name[currentLang] || site.name.ar;
+      selectedSiteInfo = { catTitle, name: sName, priceDzd: site.priceDzd };
+
+      $("orderTitle").textContent = t.order + ": " + sName;
+      $("orderPriceDzd").textContent = fmtDzd(site.priceDzd, t.dzd);
+      $("orderPriceUsd").textContent = toUsd(site.priceDzd);
+      $("buyerName").value = currentUser || "";
+      $("orderErr").textContent = "";
+      $("orderOk").textContent = "";
+      $("orderModal").classList.add("open");
+    }
+
+    function closeOrderModal() {
+      $("orderModal").classList.remove("open");
+    }
+
+    function renderUI() {
+      const t = TEXTS[currentLang];
+      document.documentElement.lang = t.lang;
+      document.documentElement.dir = t.dir;
+      $("langSelect").value = currentLang;
+
+      $("brandName").textContent = t.brand;
+      $("homeLink").textContent = t.home;
+      $("templatesLink").textContent = t.templates;
+      $("loginBtn").textContent = t.login;
+      $("logoutBtn").textContent = t.logout;
+      $("heroTitle").textContent = t.heroTitle;
+      $("heroSub").textContent = t.heroSub;
+
+      $("modalTitle").textContent = t.modalTitle;
+      $("nameLabel").textContent = t.nameLabel;
+      $("submitLogin").textContent = t.submitLogin;
+      $("cancelLogin").textContent = t.cancel;
+
+      $("payHeading").textContent = t.payHeading;
+      $("buyerNameLabel").textContent = t.buyerNameLabel;
+      $("buyerPhoneLabel").textContent = t.buyerPhoneLabel;
+      $("payMethodLabel").textContent = t.payMethodLabel;
+      $("sendOrderBtn").textContent = t.sendOrder;
+      $("cancelOrder").textContent = t.cancel;
+
+      if (currentUser) {
+        $("userDisplay").textContent = t.hello + currentUser;
+        $("loginBtn").style.display = "none";
+        $("logoutBtn").style.display = "inline-flex";
+      } else {
+        $("userDisplay").textContent = t.guest;
+        $("loginBtn").style.display = "inline-flex";
+        $("logoutBtn").style.display = "none";
+      }
+
+      $("categoriesGrid").innerHTML = "";
+      CATEGORIES.forEach((cat, idx) => {
+        const card = document.createElement("article");
+        card.className = "cat-card" + (activeCatIndex === idx ? " active" : "");
+
+        const title = cat.title[currentLang] || cat.title.ar;
+        const desc = cat.desc[currentLang] || cat.desc.ar;
+
+        card.innerHTML =
+          '<div class="icon-box">' + cat.icon + '</div>' +
+          '<span class="badge-count">' + cat.sites.length + '</span>' +
+          '<h3>' + title + '</h3>' +
+          '<p>' + desc + '</p>' +
+          '<button type="button" class="btn btn-primary">' + t.openCat + '</button>';
+
+        card.querySelector("button").addEventListener("click", () => openCategory(idx, true));
+        $("categoriesGrid").appendChild(card);
+      });
+
+      if (activeCatIndex !== null) {
+        renderSitesPanel();
+      }
+    }
+
+    $("closePanelBtn").onclick = () => {
+      activeCatIndex = null;
+      $("showcasePanel").classList.remove("open");
+      document.querySelectorAll(".cat-card").forEach((el) => el.classList.remove("active"));
+    };
+
+    $("langSelect").onchange = (e) => {
+      currentLang = e.target.value;
+      localStorage.setItem("site_lang", currentLang);
+      renderUI();
+    };
+
+    $("loginBtn").onclick = () => {
+      $("inputName").value = currentUser;
+      $("loginErr").textContent = "";
+      $("loginModal").classList.add("open");
+    };
+
+    $("closeLogin").onclick = () => $("loginModal").classList.remove("open");
+    $("cancelLogin").onclick = () => $("loginModal").classList.remove("open");
+
+    $("submitLogin").onclick = () => {
+      const val = $("inputName").value.trim();
+      if (!val) {
+        $("loginErr").textContent = TEXTS[currentLang].emptyName;
+        return;
+      }
+      currentUser = val;
+      localStorage.setItem("site_user", currentUser);
+      $("loginModal").classList.remove("open");
+      renderUI();
+    };
+
+    $("logoutBtn").onclick = () => {
+      currentUser = "";
+      localStorage.removeItem("site_user");
+      renderUI();
+    };
+
+    $("closeOrder").onclick = closeOrderModal;
+    $("cancelOrder").onclick = closeOrderModal;
+    $("orderModal").onclick = (e) => { if (e.target === $("orderModal")) closeOrderModal(); };
+
+    $("sendOrderBtn").onclick = () => {
+      if (!selectedSiteInfo) return;
+      const t = TEXTS[currentLang];
+      const name = $("buyerName").value.trim();
+      const phone = $("buyerPhone").value.trim();
+      const method = $("payMethod").value;
+
+      $("orderErr").textContent = "";
+      $("orderOk").textContent = "";
+
+      if (!name || !phone) {
+        $("orderErr").textContent = t.fillFields;
+        return;
+      }
+
+      const msg =
+        "طلب ملف index.html 📦\n" +
+        "القسم: " + selectedSiteInfo.catTitle + "\n" +
+        "الموقع المختار: " + selectedSiteInfo.name + "\n" +
+        "السعر: " + fmtDzd(selectedSiteInfo.priceDzd, t.dzd) + " (" + toUsd(selectedSiteInfo.priceDzd) + ")\n" +
+        "طريقة الدفع: " + method + "\n" +
+        "الاسم: " + name + "\n" +
+        "الهاتف: " + phone;
+
+      const waUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+      $("orderOk").innerHTML = '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:underline;">' + t.waLinkText + '</a>';
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    };
+
+    renderUI();
+  </script>
+</body>
+</html>
